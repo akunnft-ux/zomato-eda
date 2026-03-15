@@ -1,0 +1,14 @@
+version: '3.8'
+services:
+  zomato-eda:
+    build:
+      context: ./app
+      dockerfile: Dockerfile
+    ports:
+      - "8501:8501"
+    volumes:
+      - ./data:/app/data:ro
+      - ./output:/app/output:rw
+    environment:
+      - PYTHONUNBUFFERED=1
+    restart: unless-stopped
